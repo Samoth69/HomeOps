@@ -24,6 +24,14 @@ spec:
     name: tuppr
   interval: 1h
   values:
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: tuppr
+                app.kubernetes.io/instance: tuppr
+            topologyKey: "kubernetes.io/hostname"
     replicaCount: 2
     securityContext:
       seccompProfile:
@@ -36,3 +44,9 @@ spec:
       ingress.samoth.eu/vmagent: allow
       egress.samoth.eu/kube-apiserver: allow
       egress.samoth.eu/talos-api: allow
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 128Mi
