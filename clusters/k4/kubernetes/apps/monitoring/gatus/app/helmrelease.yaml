@@ -85,9 +85,9 @@ spec:
             resources:
               requests:
                 cpu: 10m
-                memory: 256Mi
+                memory: 50Mi
               limits:
-                memory: 512Mi
+                memory: 50Mi
         statefulset:
           volumeClaimTemplates:
             - name: config

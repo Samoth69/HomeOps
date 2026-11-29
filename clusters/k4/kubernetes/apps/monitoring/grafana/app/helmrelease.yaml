@@ -11,7 +11,7 @@ spec:
     operation: copy
   ref:
     tag: 10.5.15
-  url: oci://ghcr.io/grafana/helm-charts/grafana
+  url: oci://ghcr.io/grafana-community/helm-charts/grafana
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
 apiVersion: helm.toolkit.fluxcd.io/v2
@@ -203,10 +203,10 @@ spec:
 
     resources:
       limits:
-        memory: 1Gi
+        memory: 200Mi
       requests:
         cpu: 15m
-        memory: 500Mi
+        memory: 400Mi
 
     route:
       main:

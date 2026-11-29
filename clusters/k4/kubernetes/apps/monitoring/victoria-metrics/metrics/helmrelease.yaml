@@ -214,9 +214,9 @@ spec:
       resources:
         requests:
           cpu: 10m
-          memory: 350Mi
+          memory: 324Mi
         limits:
-          memory: 1Gi
+          memory: 324Mi
       vmScrape:
         enabled: true
         spec:

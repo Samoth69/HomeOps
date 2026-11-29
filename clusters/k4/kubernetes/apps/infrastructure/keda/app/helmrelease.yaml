@@ -52,26 +52,26 @@ spec:
       operator:
         requests:
           cpu: 10m
-          memory: 150Mi
+          memory: 167Mi
         limits:
           cpu: ~
-          memory: 1000Mi
+          memory: 167Mi
       # -- Manage [resource request & limits] of KEDA metrics apiserver pod
       metricServer:
         requests:
           cpu: 10m
-          memory: 125Mi
+          memory: 148Mi
         limits:
           cpu: ~
-          memory: 1000Mi
+          memory: 148Mi
       # -- Manage [resource request & limits] of KEDA admission webhooks pod
       webhooks:
         requests:
           cpu: 10m
-          memory: 80Mi
+          memory: 61Mi
         limits:
           cpu: ~
-          memory: 1000Mi
+          memory: 61Mi
     
     certificates:
       certManager:

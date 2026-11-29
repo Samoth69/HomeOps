@@ -36,10 +36,10 @@ spec:
       container:
         resources:
           requests:
-            cpu: 10m
-            memory: 200Mi
+            cpu: 20m
+            memory: 355Mi
           limits:
-            memory: 1024Mi
+            memory: 355Mi
     backgroundController:
       replicas: 1
       podLabels: *labels
@@ -48,9 +48,9 @@ spec:
       resources:
         requests:
           cpu: 10m
-          memory: 200Mi
+          memory: 93Mi
         limits:
-          memory: 512Mi
+          memory: 93Mi
     cleanupController:
       replicas: 1
       certManager:
@@ -61,9 +61,9 @@ spec:
       resources:
         requests:
           cpu: 10m
-          memory: 150Mi
+          memory: 50Mi
         limits:
-          memory: 512Mi
+          memory: 50Mi
     reportsController:
       replicas: 1
       podLabels: *labels
@@ -72,9 +72,9 @@ spec:
       resources:
         requests:
           cpu: 10m
-          memory: 200Mi
+          memory: 220Mi
         limits:
-          memory: 512Mi
+          memory: 220Mi
     grafana:
       enabled: true
     crds:

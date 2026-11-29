@@ -18,10 +18,10 @@ spec:
         - name: pgbouncer
           resources:
             requests:
-              cpu: 5m
-              memory: 32Mi
+              cpu: 10m
+              memory: 82Mi
             limits:
-              memory: 512Mi
+              memory: 82Mi
 
   instances: 3
   type: rw

@@ -104,9 +104,9 @@ spec:
             resources:
               requests:
                 cpu: 10m
-                memory: 384Mi
+                memory: 216Mi
               limits:
-                memory: 2048Mi
+                memory: 300Mi
             securityContext:
               allowPrivilegeEscalation: true
               readOnlyRootFilesystem: true

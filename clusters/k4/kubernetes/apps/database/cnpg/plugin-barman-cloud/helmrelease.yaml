@@ -29,7 +29,7 @@ spec:
       egress.samoth.eu/kube-apiserver: allow
     resources:
       requests:
-        cpu: 1m
-        memory: 20Mi
+        cpu: 10m
+        memory: 50Mi
       limits:
-        memory: 256Mi
+        memory: 50Mi

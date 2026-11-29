@@ -110,10 +110,10 @@ spec:
       resources:
         mgr:
           requests:
-            cpu: 50m
-            memory: 2Gi
+            cpu: 30m
+            memory: 1Gi
           limits:
-            memory: 4Gi
+            memory: 3Gi
         mon:
           requests:
             cpu: 50m
@@ -207,11 +207,11 @@ spec:
                         app: rook-ceph-mds
                     topologyKey: "kubernetes.io/hostname"
             resources:
-              limits:
-                memory: "5Gi"
               requests:
-                cpu: "30m"
-                memory: "3Gi"
+                cpu: 30m
+                memory: 1Gi
+              limits:
+                memory: 3Gi
         storageClass:
           enabled: true
           isDefault: false

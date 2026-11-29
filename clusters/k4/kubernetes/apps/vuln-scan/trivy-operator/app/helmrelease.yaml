@@ -54,10 +54,10 @@ spec:
       server:
         resources:
           requests:
-            cpu: 17m
-            memory: 432Mi
+            cpu: 10m
+            memory: 120Mi
           limits:
-            memory: 432Mi
+            memory: 240Mi
 
     trivyOperator:
       skipResourceByLabels: "app.kubernetes.io/created-by=kopiur"
@@ -69,7 +69,7 @@ spec:
 
     resources:
       requests:
-        cpu: 32m
-        memory: 1520Mi
+        cpu: 20m
+        memory: 1Gi
       limits:
-        memory: 1520Mi
+        memory: 1Gi

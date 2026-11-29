@@ -21,8 +21,8 @@ spec:
         storage: 50Gi
   resources:
     requests:
-      cpu: 100m
+      cpu: 30m
       memory: 1Gi
     limits:
-      memory: 3Gi
+      memory: 1Gi
   useStrictSecurity: true

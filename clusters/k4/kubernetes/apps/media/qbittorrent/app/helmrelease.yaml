@@ -142,10 +142,10 @@ spec:
                 drop: [ "ALL" ]
             resources:
               requests:
-                cpu: 150m
-                memory: 2048Mi
+                cpu: 180m
+                memory: 1200Mi
               limits:
-                memory: 8192Mi
+                memory: 2400Mi
           # TODO cette image n'est plus maintenu, trouver une alternative un jour
           port-forward:
             image:

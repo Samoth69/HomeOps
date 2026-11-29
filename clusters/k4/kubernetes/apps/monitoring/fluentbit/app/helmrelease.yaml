@@ -191,8 +191,8 @@ spec:
       - operator: Exists
         effect: NoSchedule
     resources:
-      limits:
-        memory: 1024Mi
       requests:
         cpu: 10m
-        memory: 64Mi
+        memory: 76Mi
+      limits:
+        memory: 76Mi
