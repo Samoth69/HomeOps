@@ -13,6 +13,7 @@ rules:
       - serviceaccounts
       - secrets
     verbs:
+      - get
       - update
       - view
       - list
