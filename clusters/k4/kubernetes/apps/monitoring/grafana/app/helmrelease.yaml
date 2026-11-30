@@ -83,6 +83,9 @@ spec:
             - name: DS_PROMETHEUS
               value: VictoriaMetrics
           url: https://grafana.com/api/dashboards/23980/revisions/1/download
+        jmx:
+          datasource: VictoriaMetrics
+          url: https://grafana.com/api/dashboards/8563/revisions/17/download
         smartctl-exporter:
           datasource:
             - name: DS_PROMETHEUS

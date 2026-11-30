@@ -24,6 +24,25 @@ spec:
     name: ${APP}
   interval: 1h
   values:
+    configMaps:
+      exporter:
+        enabled: true
+        data:
+          exporter.yaml: |
+            hostPort: 127.0.0.1:7092
+            lowercaseOutputLabelNames: true
+            lowercaseOutputName: true
+            whitelistObjectNames: ["java.lang:type=OperatingSystem"]
+            blacklistObjectNames: []
+            rules:
+              - pattern: 'java.lang<type=OperatingSystem><>(committed_virtual_memory|free_physical_memory|free_swap_space|total_physical_memory|total_swap_space)_size:'
+                name: os_$1_bytes
+                type: GAUGE
+                attrNameSnakeCase: true
+              - pattern: 'java.lang<type=OperatingSystem><>((?!process_cpu_time)\w+):'
+                name: os_$1
+                type: GAUGE
+                attrNameSnakeCase: true
     controllers:
       app:
         type: statefulset
@@ -70,6 +89,10 @@ spec:
               # Droits
               OPS: Samoth69,glmart
               WHITELIST: Samoth69,glmart
+
+              ENABLE_JMX: true
+              JMX_HOST: 127.0.0.1
+              JMX_PORT: "7092"
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -106,6 +129,21 @@ spec:
                 memory: 5Gi
               limits:
                 memory: 8Gi
+          exporter:
+            image: 
+              repository: bitnami/jmx-exporter
+              pullPolicy: Always
+              tag: latest
+            args:
+              - /exporter.yaml
+            ports:
+              - containerPort: 5556
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 256Mi
     defaultPodOptions:
       labels:
         ingress.samoth.eu/internet: allow
@@ -147,8 +185,23 @@ spec:
             enabled: true
             protocol: UDP
             port: *port
+    podMonitor:
+      app:
+        enabled: true
+        podMetricsEndpoints:
+          - path: /metrics
+            port: 5556
     persistence:
       tmp:
         type: emptyDir
+      config:
+        type: configMap
+        identifier: exporter
+        advancedMounts:
+          app:
+            exporter:
+              - path: /exporter.yaml
+                readOnly: true
+                subPath: exporter.yaml
       data:
         existingClaim: "{{ .Release.Name }}"
