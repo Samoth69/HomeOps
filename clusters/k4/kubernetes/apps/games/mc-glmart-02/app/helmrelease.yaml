@@ -136,6 +136,7 @@ spec:
               pullPolicy: Always
               tag: latest
             args:
+              - 0.0.0.0:5556
               - /exporter.yaml
             ports:
               - containerPort: 5556
