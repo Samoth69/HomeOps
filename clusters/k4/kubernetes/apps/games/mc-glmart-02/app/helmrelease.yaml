@@ -130,6 +130,7 @@ spec:
               limits:
                 memory: 8Gi
           exporter:
+            restartPolicy: Always
             image: 
               repository: bitnami/jmx-exporter
               pullPolicy: Always
