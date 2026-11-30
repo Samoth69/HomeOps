@@ -191,7 +191,7 @@ spec:
         enabled: true
         podMetricsEndpoints:
           - path: /metrics
-            port: 5556
+            port: "5556"
     persistence:
       tmp:
         type: emptyDir
