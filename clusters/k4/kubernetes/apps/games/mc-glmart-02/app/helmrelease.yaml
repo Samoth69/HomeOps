@@ -152,6 +152,7 @@ spec:
         ingress.samoth.eu/lan: allow
         ingress.samoth.eu/kube-apiserver: allow
         ingress.samoth.eu/host: allow
+        ingress.samoth.eu/vmagent: allow
         egress.samoth.eu/internet: allow
       securityContext:
         runAsNonRoot: true
