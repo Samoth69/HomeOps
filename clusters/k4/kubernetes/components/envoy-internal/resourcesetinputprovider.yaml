@@ -13,6 +13,7 @@ metadata:
 spec:
   type: Static
   defaultValues:
+    namespace: ${NAMESPACE}
     listeners:
       ssh: ${LISTENER_SSH}
       postgres: ${LISTENER_POSTGRES}
