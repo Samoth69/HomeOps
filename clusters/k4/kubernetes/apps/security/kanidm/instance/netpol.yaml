@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/cilium.io/ciliumnetworkpolicy_v2.json
 apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy
 metadata:
@@ -14,10 +14,21 @@ spec:
         - matchLabels:
             app.kubernetes.io/instance: kaniop
             app.kubernetes.io/name: kaniop
+  egress:
+    - toEndpoints:
+        - *appLabels
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+apiVersion: "cilium.io/v2"
+kind: CiliumClusterWideNetworkPolicy
+metadata:
+  name: kanidm-cluster
+spec:
+  endpointSelector:
+    matchLabels: 
+      kanidm.kaniop.rs/cluster: kanidm-cluster
+  ingress:
     - fromEndpoints:
         - matchLabels:
             gateway.envoyproxy.io/owning-gateway-name: envoy-internal-security
             k8s:io.kubernetes.pod.namespace: network
-  egress:
-    - toEndpoints:
-        - *appLabels
