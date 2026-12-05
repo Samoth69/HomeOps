@@ -10,4 +10,5 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
+            k8s:io.kubernetes.pod.namespace: infrastructure
             app.kubernetes.io/instance: keda

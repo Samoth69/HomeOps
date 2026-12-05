@@ -24,6 +24,8 @@ spec:
         namespace: network
       spec:
         ipFamily: DualStack
+        backendTLS:
+          minVersion: "1.3"
         logging:
           level:
             default: warn
@@ -151,3 +153,36 @@ spec:
                 matchLabels:
                   kubernetes.io/metadata.name: << inputs.provider.name >>
         <<- end >>
+    ---
+    apiVersion: cilium.io/v2
+    kind: CiliumClusterwideNetworkPolicy
+    metadata:
+      name: labelled-allow-ingress-<< inputs.provider.name >>
+    spec:
+      endpointSelector:
+        matchLabels:
+          ingress.samoth.eu/<< inputs.provider.name >>: allow
+      ingress:
+        - fromEndpoints:
+            - matchLabels:
+                k8s:io.kubernetes.pod.namespace: network
+                gateway.envoyproxy.io/owning-gateway-name: << inputs.provider.name >>
+    ---
+    apiVersion: cilium.io/v2
+    kind: CiliumClusterwideNetworkPolicy
+    metadata:
+      name: labelled-allow-egress-<< inputs.provider.name >>
+    spec:
+      endpointSelector:
+        matchLabels:
+          egress.samoth.eu/<< inputs.provider.name >>: allow
+      # TODO: this should be fixed by now
+      # ingress:
+      #   - fromEndpoints:
+      #       - matchLabels:
+      #           gateway.envoyproxy.io/owning-gateway-name: << inputs.provider.name >>
+      egress:
+        - toEndpoints:
+            - matchLabels:
+                k8s:io.kubernetes.pod.namespace: network
+                gateway.envoyproxy.io/owning-gateway-name: << inputs.provider.name >>

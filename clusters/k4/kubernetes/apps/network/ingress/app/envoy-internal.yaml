@@ -6,6 +6,8 @@ metadata:
   name: envoy-internal
 spec:
   ipFamily: DualStack
+  backendTLS:
+    minVersion: "1.3"
   logging:
     level:
       default: warn
