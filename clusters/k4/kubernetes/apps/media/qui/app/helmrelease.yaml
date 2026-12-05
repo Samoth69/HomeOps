@@ -97,6 +97,7 @@ spec:
         kubernetes.io/hostname: tatsumi
       labels:
         ingress.samoth.eu/envoy-internal: allow
+        egress.samoth.eu/envoy-internal: allow
         egress.samoth.eu/envoy-internal-security: allow
         egress.samoth.eu/internet-http: allow
       securityContext:
