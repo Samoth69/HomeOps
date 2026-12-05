@@ -10,5 +10,6 @@ components:
   - ../../components/kopiur/secret
 
 resources:
+  - ./ingress/ks.yaml
   - ./kanidm/ks.yaml
   - ./priorityclass.yaml
