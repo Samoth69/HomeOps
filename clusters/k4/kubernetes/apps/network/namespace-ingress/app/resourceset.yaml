@@ -115,7 +115,7 @@ spec:
               from: Selector
               selector:
                 matchLabels:
-                  kubernetes.io/metadata.name: << inputs.provider.name >>
+                  kubernetes.io/metadata.name: << inputs.provider.namespace >>
         <<- end >>
         - name: http
           protocol: HTTP
@@ -125,7 +125,7 @@ spec:
               from: Selector
               selector:
                 matchLabels:
-                  kubernetes.io/metadata.name: << inputs.provider.name >>
+                  kubernetes.io/metadata.name: << inputs.provider.namespace >>
         - name: https
           protocol: HTTPS
           port: 443
@@ -134,7 +134,7 @@ spec:
               from: Selector
               selector:
                 matchLabels:
-                  kubernetes.io/metadata.name: << inputs.provider.name >>
+                  kubernetes.io/metadata.name: << inputs.provider.namespace >>
           tls:
             mode: Terminate
             certificateRefs:
@@ -151,7 +151,7 @@ spec:
               from: Selector
               selector:
                 matchLabels:
-                  kubernetes.io/metadata.name: << inputs.provider.name >>
+                  kubernetes.io/metadata.name: << inputs.provider.namespace >>
         <<- end >>
     ---
     apiVersion: cilium.io/v2
