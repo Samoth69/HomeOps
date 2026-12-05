@@ -169,6 +169,8 @@ spec:
         - toEndpoints:
             - matchLabels:
                 ingress.samoth.eu/<< inputs.provider.name >>: allow
+            - matchLabels:
+                egress.samoth.eu/<< inputs.provider.name >>: allow
     ---
     apiVersion: cilium.io/v2
     kind: CiliumNetworkPolicy
@@ -193,11 +195,6 @@ spec:
       endpointSelector:
         matchLabels:
           egress.samoth.eu/<< inputs.provider.name >>: allow
-      # TODO: this should be fixed by now
-      # ingress:
-      #   - fromEndpoints:
-      #       - matchLabels:
-      #           gateway.envoyproxy.io/owning-gateway-name: << inputs.provider.name >>
       egress:
         - toEndpoints:
             - matchLabels:
