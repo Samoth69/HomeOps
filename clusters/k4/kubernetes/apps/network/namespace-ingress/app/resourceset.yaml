@@ -57,10 +57,8 @@ spec:
                     memory: 200Mi
               pod:
                 labels:
-                  ingress.samoth.eu/envoy-internal: allow
                   ingress.samoth.eu/lan: allow
                   ingress.samoth.eu/vmagent: allow
-                  egress.samoth.eu/envoy-internal: allow
             envoyService:
               labels:
                 pool: l2-dyn-pool
@@ -157,7 +155,26 @@ spec:
     apiVersion: cilium.io/v2
     kind: CiliumClusterwideNetworkPolicy
     metadata:
+      name: << inputs.provider.name >>
+    spec:
+      endpointSelector:
+        matchLabels:
+          k8s:io.kubernetes.pod.namespace: network
+          gateway.envoyproxy.io/owning-gateway-name: << inputs.provider.name >>
+      ingress:
+        - fromEndpoints:
+            - matchLabels:
+                egress.samoth.eu/<< inputs.provider.name >>: allow
+      egress:
+        - toEndpoints:
+            - matchLabels:
+                ingress.samoth.eu/<< inputs.provider.name >>: allow
+    ---
+    apiVersion: cilium.io/v2
+    kind: CiliumNetworkPolicy
+    metadata:
       name: labelled-allow-ingress-<< inputs.provider.name >>
+      namespace: << inputs.namespace >>
     spec:
       endpointSelector:
         matchLabels:
