@@ -30,5 +30,20 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            gateway.envoyproxy.io/owning-gateway-name: envoy-internal-security
             k8s:io.kubernetes.pod.namespace: network
+            gateway.envoyproxy.io/owning-gateway-name: envoy-internal-security
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: kanidm-cluster-envoy-side
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.kubernetes.pod.namespace: network
+      gateway.envoyproxy.io/owning-gateway-name: envoy-internal-security
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            kanidm.kaniop.rs/cluster: kanidm-cluster
