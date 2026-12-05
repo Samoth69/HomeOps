@@ -32,7 +32,7 @@ spec:
               kind: StatefulSet
             patch: |
               - op: add
-                path: /spec/template/metadata/labels/ingress.samoth.eu~1envoy-internal
+                path: /spec/template/metadata/labels/ingress.samoth.eu~1envoy-internal-dev
                 value: allow
               - op: add
                 path: /spec/template/metadata/labels/ingress.samoth.eu~1kube-apiserver
@@ -41,7 +41,7 @@ spec:
                 path: /spec/template/metadata/labels/egress.samoth.eu~1database
                 value: allow
               - op: add
-                path: /spec/template/metadata/labels/egress.samoth.eu~1envoy-internal
+                path: /spec/template/metadata/labels/egress.samoth.eu~1envoy-internal-dev
                 value: allow
               - op: add
                 path: /spec/template/metadata/labels/egress.samoth.eu~1kube-apiserver
@@ -59,7 +59,7 @@ spec:
         WOODPECKER_BACKEND_K8S_STORAGE_RWX: true
         WOODPECKER_BACKEND_K8S_POD_LABELS: |
           {
-            "egress.samoth.eu/envoy-internal": "allow"
+            "egress.samoth.eu/envoy-internal-dev": "allow"
           }
         # WOODPECKER_BACKEND_K8S_POD_ANNOTATIONS: ''
         WOODPECKER_BACKEND_K8S_POD_LABELS_ALLOW_FROM_STEP: true

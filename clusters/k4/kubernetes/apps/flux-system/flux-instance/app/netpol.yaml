@@ -29,7 +29,7 @@ spec:
           rules:
             dns:
               - matchPattern: "*"
-    # Mandatory for L7 filtering to work
+    # TODO : to remove ?
     - toFQDNs:
         - matchPattern: "*.*.svc.cluster.local."
         - matchPattern: "*.*.*.svc.cluster.local."

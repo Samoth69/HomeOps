@@ -32,9 +32,9 @@ spec:
       runAsUser: 1000
     deployment:
       labels:
-        ingress.samoth.eu/envoy-internal: allow
+        ingress.samoth.eu/envoy-internal-dev: allow
         egress.samoth.eu/database: allow
-        egress.samoth.eu/envoy-internal: allow
+        egress.samoth.eu/envoy-internal-dev: allow
         egress.samoth.eu/envoy-internal-security: allow
         egress.samoth.eu/internet-http: allow
       annotations:
@@ -152,7 +152,7 @@ spec:
       hostnames:
         - "${APP}.${SECRET_DOMAIN}"
       parentRefs:
-        - name: envoy-internal
+        - name: envoy-internal-dev
           namespace: network
           sectionName: https
     image:

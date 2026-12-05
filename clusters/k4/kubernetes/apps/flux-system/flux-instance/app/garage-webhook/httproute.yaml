@@ -11,7 +11,7 @@ spec:
   hostnames:
     - flux-webhook.${SECRET_DOMAIN}
   parentRefs:
-    - name: envoy-internal
+    - name: envoy-internal-flux-system
       namespace: network
       sectionName: https
   rules:

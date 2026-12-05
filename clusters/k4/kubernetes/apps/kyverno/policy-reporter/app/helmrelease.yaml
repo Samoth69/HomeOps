@@ -26,7 +26,7 @@ spec:
         name: policy-reporter
   values:
     podLabels: &labels
-      ingress.samoth.eu/envoy-internal: allow
+      ingress.samoth.eu/envoy-internal-kyverno: allow
       ingress.samoth.eu/kube-apiserver: allow
       egress.samoth.eu/kube-apiserver: allow
     ui:
@@ -37,7 +37,7 @@ spec:
         hostnames:
           - kyverno.${SECRET_DOMAIN}
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-internal-kyverno
             namespace: network
       resources:
         requests:

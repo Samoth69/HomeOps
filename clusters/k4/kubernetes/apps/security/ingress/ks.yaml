@@ -4,6 +4,9 @@ kind: Kustomization
 metadata:
   name: &app ingress
 spec:
+  dependsOn:
+    - name: envoy-gateway
+      namespace: network
   components:
     - ../../../../components/envoy-internal
   interval: 1h

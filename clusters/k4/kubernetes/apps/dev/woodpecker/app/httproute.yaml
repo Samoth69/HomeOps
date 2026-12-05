@@ -9,7 +9,7 @@ spec:
   hostnames:
     - woodpecker.${SECRET_DOMAIN}
   parentRefs:
-    - name: envoy-internal
+    - name: envoy-internal-dev
       namespace: network
       sectionName: https
   rules:

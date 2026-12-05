@@ -10,5 +10,6 @@ components:
 
 resources:
   - ./forgejo/ks.yaml
+  - ./ingress/ks.yaml
   - ./renovate-operator/ks.yaml
   - ./woodpecker/ks.yaml

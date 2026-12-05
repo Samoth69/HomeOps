@@ -27,3 +27,7 @@ steps:
     environment:
       FLUX_WEBHOOK_URL:
         from_secret: flux_webhook_url
+    backend_options:
+      kubernetes:
+        labels:
+          egress.samoth.eu/envoy-internal-flux-system: allow

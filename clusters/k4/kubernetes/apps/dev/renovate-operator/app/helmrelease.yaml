@@ -33,9 +33,9 @@ spec:
         reloader.stakater.com/auto: "true"
       podLabels:
         ingress.samoth.eu/kube-apiserver: allow
-        ingress.samoth.eu/envoy-internal: allow
+        ingress.samoth.eu/envoy-internal-dev: allow
         egress.samoth.eu/kube-apiserver: allow
-        egress.samoth.eu/envoy-internal: allow
+        egress.samoth.eu/envoy-internal-dev: allow
         egress.samoth.eu/envoy-internal-security: allow
     
     resources:
@@ -47,9 +47,10 @@ spec:
 
     config:
       podLabelTemplates:
-        ingress.samoth.eu/envoy-internal: allow
-        egress.samoth.eu/envoy-internal: allow
+        ingress.samoth.eu/envoy-internal-dev: allow
+        egress.samoth.eu/envoy-internal-dev: allow
         egress.samoth.eu/truenas-https: allow
+        # TODO do something more secure than this
         egress.samoth.eu/internet: allow
       logStorage:
         # TODO: send logs to S3
@@ -60,7 +61,7 @@ spec:
       hostnames:
         - ${APP}.${SECRET_DOMAIN}
       parentRefs:
-        - name: envoy-internal
+        - name: envoy-internal-dev
           namespace: network
           sectionName: https
     

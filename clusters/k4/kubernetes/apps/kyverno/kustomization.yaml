@@ -9,5 +9,6 @@ components:
   - ../../components/namespace
 
 resources:
+  - ./ingress/ks.yaml
   - ./kyverno/ks.yaml
   - ./policy-reporter/ks.yaml
