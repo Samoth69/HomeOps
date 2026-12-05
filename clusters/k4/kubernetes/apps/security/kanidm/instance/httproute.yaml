@@ -11,7 +11,7 @@ spec:
   hostnames:
     - idm.${SECRET_DOMAIN}
   parentRefs:
-    - name: envoy-internal
+    - name: envoy-internal-security
       namespace: network
       sectionName: https
   rules:

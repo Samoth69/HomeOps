@@ -16,7 +16,7 @@ spec:
             app.kubernetes.io/name: kaniop
     - fromEndpoints:
         - matchLabels:
-            gateway.envoyproxy.io/owning-gateway-name: envoy-internal
+            gateway.envoyproxy.io/owning-gateway-name: envoy-internal-security
             k8s:io.kubernetes.pod.namespace: network
   egress:
     - toEndpoints:

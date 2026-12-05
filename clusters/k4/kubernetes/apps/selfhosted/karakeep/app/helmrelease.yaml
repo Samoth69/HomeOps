@@ -39,8 +39,8 @@ spec:
         pod:
           labels:
             app.kubernetes.io/component: application
-            ingress.samoth.eu/envoy-internal: allow
-            egress.samoth.eu/envoy-internal: allow
+            ingress.samoth.eu/envoy-internal-selfhosted: allow
+            egress.samoth.eu/envoy-internal-security: allow
             egress.samoth.eu/internet-http: allow
         containers:
           app:
@@ -183,7 +183,7 @@ spec:
       app:
         hostnames: ["${APP}.${SECRET_DOMAIN}"]
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-internal-selfhosted
             namespace: network
             sectionName: https
         rules:
