@@ -23,6 +23,8 @@ spec:
     kind: OCIRepository
     name: ${APP}
   interval: 1h
+  upgrade:
+    force: true
   values:
     controllers:
       ganymede:
