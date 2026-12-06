@@ -47,6 +47,8 @@ spec:
     prometheusRules:
       enabled: false
 
+    priorityClassName: monitoring
+
     resources:
       limits:
         memory: 64Mi

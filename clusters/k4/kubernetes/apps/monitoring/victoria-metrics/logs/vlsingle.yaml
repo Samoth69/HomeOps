@@ -12,7 +12,7 @@ spec:
   priorityClassName: monitoring
   podMetadata:
     labels:
-      ingress.samoth.eu/envoy-internal: allow
+      ingress.samoth.eu/envoy-internal-monitoring: allow
   storage:
     accessModes:
       - ReadWriteOnce

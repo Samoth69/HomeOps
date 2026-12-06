@@ -34,7 +34,7 @@ spec:
             seccompProfile:
               type: RuntimeDefault
           labels:
-            ingress.samoth.eu/envoy-internal: allow
+            ingress.samoth.eu/envoy-internal-media: allow
           annotations:
             reloader.stakater.com/auto: "true"
           nodeSelector:
@@ -186,7 +186,7 @@ spec:
         hostnames:
           - "${APP}.${SECRET_DOMAIN}"
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-internal-media
             namespace: network
 
     persistence:

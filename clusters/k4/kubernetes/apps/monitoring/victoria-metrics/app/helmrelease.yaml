@@ -29,6 +29,7 @@ spec:
     podLabels:
       ingress.samoth.eu/kube-apiserver: allow
       egress.samoth.eu/kube-apiserver: allow
+    priorityClassName: monitoring
     resources:
       requests:
         cpu: 10m

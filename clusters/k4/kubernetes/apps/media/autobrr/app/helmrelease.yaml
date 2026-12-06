@@ -33,9 +33,9 @@ spec:
 
         pod:
           labels:
-            ingress.samoth.eu/envoy-internal: allow
+            ingress.samoth.eu/envoy-internal-media: allow
             ingress.samoth.eu/vmagent: allow
-            egress.samoth.eu/envoy-internal: allow
+            egress.samoth.eu/envoy-internal-media: allow
             egress.samoth.eu/envoy-internal-security: allow
             egress.samoth.eu/internet-http: allow
           securityContext:
@@ -138,7 +138,7 @@ spec:
         hostnames:
           - "${APP}.${SECRET_DOMAIN}"
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-internal-media
             namespace: network
 
     persistence:

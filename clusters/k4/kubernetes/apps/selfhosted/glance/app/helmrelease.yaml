@@ -71,6 +71,8 @@ spec:
         ingress.samoth.eu/envoy-internal: allow
         ingress.samoth.eu/kube-apiserver: allow
         egress.samoth.eu/envoy-internal: allow
+        # forgejo
+        egress.samoth.eu/envoy-internal-dev: allow
         egress.samoth.eu/internet-http: allow
         egress.samoth.eu/kube-apiserver: allow
         egress.samoth.eu/lan: allow

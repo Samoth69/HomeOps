@@ -38,7 +38,7 @@ spec:
         annotations:
           gatus.home-operations.com/enabled: "true"
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-internal-monitoring
             namespace: network
             sectionName: https
         hostnames:
@@ -87,7 +87,7 @@ spec:
         replicaCount: 2
         podMetadata:
           labels:
-            ingress.samoth.eu/envoy-internal: allow
+            ingress.samoth.eu/envoy-internal-monitoring: allow
             ingress.samoth.eu/kube-apiserver: allow
             egress.samoth.eu/kube-apiserver: allow
             egress.samoth.eu/internet-discord: allow
@@ -140,6 +140,7 @@ spec:
             ingress.samoth.eu/kube-apiserver: allow
             egress.samoth.eu/kube-apiserver: allow
             egress.samoth.eu/cluster: allow
+        priorityClassName: monitoring
         scrapeInterval: 30s
         replicaCount: 2
         statefulMode: true
@@ -194,6 +195,7 @@ spec:
         ingress.samoth.eu/vmagent: allow
         ingress.samoth.eu/kube-apiserver: allow
         egress.samoth.eu/kube-apiserver: allow
+      priorityClassName: monitoring
       # https://github.com/envoyproxy/gateway/blob/v1.7.3/charts/gateway-addons-helm/values.yaml#L570
       rbac:
         extraRules:

@@ -33,7 +33,7 @@ spec:
 
         pod:
           labels:
-            ingress.samoth.eu/envoy-internal: allow
+            ingress.samoth.eu/envoy-internal-media: allow
           nodeSelector:
             kubernetes.io/hostname: tatsumi
           securityContext:
@@ -92,7 +92,7 @@ spec:
         hostnames:
           - "${APP}.${SECRET_DOMAIN}"
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-internal-media
             namespace: network
 
     persistence:

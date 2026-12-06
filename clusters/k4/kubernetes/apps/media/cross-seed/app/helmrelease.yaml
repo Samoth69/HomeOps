@@ -90,8 +90,8 @@ spec:
       nodeSelector:
         kubernetes.io/hostname: tatsumi
       labels:
-        ingress.samoth.eu/envoy-internal: allow
-        egress.samoth.eu/envoy-internal: allow
+        ingress.samoth.eu/envoy-internal-media: allow
+        egress.samoth.eu/envoy-internal-media: allow
         egress.samoth.eu/internet-http: allow
       securityContext:
         runAsNonRoot: true
@@ -113,7 +113,7 @@ spec:
         hostnames:
           - "${APP}.${SECRET_DOMAIN}"
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-internal-media
             namespace: network
 
     persistence:

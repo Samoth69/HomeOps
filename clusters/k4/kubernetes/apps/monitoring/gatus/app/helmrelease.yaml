@@ -31,11 +31,11 @@ spec:
           reloader.stakater.com/auto: "true"
         pod:
           labels:
-            ingress.samoth.eu/envoy-internal: allow
+            ingress.samoth.eu/envoy-internal-monitoring: allow
             ingress.samoth.eu/vmagent: allow
             ingress.samoth.eu/kube-apiserver: allow
             egress.samoth.eu/database: allow
-            egress.samoth.eu/envoy-internal: allow
+            egress.samoth.eu/envoy-internal-monitoring: allow
             egress.samoth.eu/envoy-internal-dev: allow
             egress.samoth.eu/envoy-internal-flux-system: allow
             egress.samoth.eu/envoy-internal-security: allow
@@ -139,7 +139,7 @@ spec:
       app:
         hostnames: ["${APP}.${SECRET_DOMAIN}"]
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-internal-monitoring
             namespace: network
             sectionName: https
     serviceAccount:

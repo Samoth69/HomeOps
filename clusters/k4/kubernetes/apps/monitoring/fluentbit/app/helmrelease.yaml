@@ -183,13 +183,14 @@ spec:
     podLabels:
       ingress.samoth.eu/kube-apiserver: allow
       egress.samoth.eu/kube-apiserver: allow
-      egress.samoth.eu/envoy-internal: allow
+      egress.samoth.eu/envoy-internal-monitoring: allow
     dashboards:
       enabled: true
     logLevel: warn
     tolerations:
       - operator: Exists
         effect: NoSchedule
+    priorityClassName: monitoring
     resources:
       requests:
         cpu: 10m

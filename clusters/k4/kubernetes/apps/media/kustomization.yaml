@@ -14,6 +14,7 @@ resources:
   - ./autobrr/ks.yaml
   - ./cross-seed/ks.yaml
   - ./filebrowser/ks.yaml
+  - ./ingress/ks.yaml
   - ./prowlarr/ks.yaml
   - ./qbittorrent/ks.yaml
   - ./qbittorrent-samba-server/ks.yaml
