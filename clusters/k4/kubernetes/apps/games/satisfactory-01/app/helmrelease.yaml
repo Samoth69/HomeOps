@@ -103,5 +103,5 @@ spec:
             protocol: TCP
             port: *messaging-tcp
     persistence:
-      palworld:
+      satisfactory-server:
         existingClaim: "{{ .Release.Name }}"
