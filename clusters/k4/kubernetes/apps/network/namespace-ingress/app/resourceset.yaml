@@ -63,7 +63,7 @@ spec:
               labels:
                 pool: l2-dyn-pool
               # Must be cluster when L2 Aware LB are enabled
-              externalTrafficPolicy: Cluster
+              # externalTrafficPolicy: Cluster
         shutdown:
           drainTimeout: 30s
         telemetry:
