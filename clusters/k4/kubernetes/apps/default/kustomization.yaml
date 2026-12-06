@@ -11,3 +11,4 @@ resources:
   - ./policy.yaml
   - ./alpine/ks.yaml
   - ./echo/ks.yaml
+  - ./ingress/ks.yaml
