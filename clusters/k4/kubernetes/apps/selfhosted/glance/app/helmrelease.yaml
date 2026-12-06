@@ -68,9 +68,8 @@ spec:
     defaultPodOptions:
       automountServiceAccountToken: true
       labels:
-        ingress.samoth.eu/envoy-internal: allow
+        ingress.samoth.eu/envoy-internal-selfhosted: allow
         ingress.samoth.eu/kube-apiserver: allow
-        egress.samoth.eu/envoy-internal: allow
         # forgejo
         egress.samoth.eu/envoy-internal-dev: allow
         egress.samoth.eu/internet-http: allow
@@ -100,7 +99,7 @@ spec:
       glance:
         hostnames: ["${APP}.${SECRET_DOMAIN}"]
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-internal-selfhosted
             namespace: network
             sectionName: https
         rules:
