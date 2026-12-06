@@ -149,7 +149,7 @@ spec:
           reloader.stakater.com/auto: "true"
         pod:
           labels:
-            ingress.samoth.eu/envoy-internal: allow
+            ingress.samoth.eu/envoy-internal-selfhosted: allow
             egress.samoth.eu/internet-http: allow
           securityContext:
             runAsNonRoot: true
@@ -224,7 +224,7 @@ spec:
         hostnames:
           - "${APP}.${SECRET_DOMAIN}"
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-internal-selfhosted
             namespace: network
             sectionName: https
     persistence:

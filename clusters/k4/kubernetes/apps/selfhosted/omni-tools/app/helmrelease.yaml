@@ -47,7 +47,7 @@ spec:
               capabilities: {drop: ["ALL"]}
     defaultPodOptions:
       labels:
-        ingress.samoth.eu/envoy-internal: allow
+        ingress.samoth.eu/envoy-internal-selfhosted: allow
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -67,7 +67,7 @@ spec:
       omni-tools:
         hostnames: ["${APP}.${SECRET_DOMAIN}"]
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-internal-selfhosted
             namespace: network
             sectionName: https
         rules:

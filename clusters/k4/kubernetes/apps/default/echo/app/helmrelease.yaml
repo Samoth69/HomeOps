@@ -29,7 +29,7 @@ spec:
         strategy: RollingUpdate
         pod:
           labels:
-            ingress.samoth.eu/envoy-internal: allow
+            ingress.samoth.eu/envoy-internal-default: allow
             ingress.samoth.eu/vmagent: allow
         containers:
           app:
@@ -78,7 +78,7 @@ spec:
       app:
         hostnames: ["echo.${SECRET_DOMAIN}"]
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-internal-default
             namespace: network
             sectionName: https
         rules:
