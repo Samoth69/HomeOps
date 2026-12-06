@@ -32,6 +32,8 @@ spec:
     # We do not want envoy to validate the cert provided by cert manager
     clientValidation:
       mode: RequireAny
+    compliance_policies:
+      - CNSA1_202603
     minVersion: "1.3"
     ecdhCurves:
       # PQC
