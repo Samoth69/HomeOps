@@ -34,5 +34,9 @@ spec:
       mode: RequireAny
     minVersion: "1.3"
     ecdhCurves:
+      # PQC
+      - MLKEM1024
       - X25519MLKEM768
-      - X25519
+    signatureAlgorithms:
+      - ecdsa_secp384r1_sha384
+      - ecdsa_secp521r1_sha512
