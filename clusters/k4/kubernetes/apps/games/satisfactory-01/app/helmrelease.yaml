@@ -1,0 +1,107 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/refs/heads/main/ocirepository-source-v1beta2.json
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: ${APP}
+spec:
+  interval: 1h
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+  ref:
+    tag: 5.3.0
+  url: oci://ghcr.io/bjw-s-labs/helm/app-template
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ${APP}
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: ${APP}
+  interval: 1h
+  values:
+    controllers:
+      app:
+        type: statefulset
+        revisionHistoryLimit: 2
+        containers:
+          app:
+            image: 
+              repository: ghcr.io/robtme/satisfactory-server
+              tag: v1.10.0
+            ports:
+              - containerPort: &gameport-tcp 7777
+                name: gameport-tcp
+                protocol: TCP
+              - containerPort: &gameport-udp 7777
+                name: gameport-udp
+                protocol: UDP
+              - containerPort: &messaging-tcp 8888
+                name: messaging
+                protocol: TCP
+            env:
+              PUID: &puid 1000
+              PGID: *puid
+              MAXPLAYERS: 6
+              SERVERNAME: LUGDUNUM
+            envFrom:
+              - secretRef:
+                  name: ${APP}-secret
+            resources:
+              requests:
+                cpu: 200m
+                memory: 4Gi
+              limits:
+                memory: 8Gi
+    defaultPodOptions:
+      labels:
+        ingress.samoth.eu/internet: allow
+        ingress.samoth.eu/lan: allow
+        ingress.samoth.eu/kube-apiserver: allow
+        ingress.samoth.eu/host: allow
+        egress.samoth.eu/internet: allow
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: *puid
+        runAsGroup: *puid
+        fsGroup: *puid
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile: { type: "RuntimeDefault" }
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: NotIn
+                    values:
+                      - lynka
+    service:
+      main:
+        annotations:
+          lbipam.cilium.io/ips: "${SECRET_LB2_IPV4}"
+          lbipam.cilium.io/sharing-key: "games"
+        labels:
+          pool: l2-pool
+        controller: app
+        type: LoadBalancer
+        ports:
+          gameport-tcp:
+            enabled: true
+            protocol: TCP
+            port: *gameport-tcp
+          gameport-udp:
+            enabled: true
+            protocol: UDP
+            port: *gameport-udp
+          messaging:
+            enabled: true
+            protocol: TCP
+            port: *messaging-tcp
+    persistence:
+      palworld:
+        existingClaim: "{{ .Release.Name }}"

@@ -17,4 +17,4 @@ resources:
   # - ./mc-prominence-ii-hasturian-era/ks.yaml
   # - ./mc-rlcraft-01/ks.yaml
   - ./openssh-server/ks.yaml
-  # - ./palworld-01/ks.yaml
+  - ./satisfactory-01/ks.yaml
