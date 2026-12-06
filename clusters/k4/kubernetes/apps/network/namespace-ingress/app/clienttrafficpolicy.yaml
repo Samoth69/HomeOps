@@ -37,6 +37,7 @@ spec:
       # PQC
       - MLKEM1024
       - X25519MLKEM768
-    signatureAlgorithms:
-      - ecdsa_secp384r1_sha384
-      - ecdsa_secp521r1_sha512
+      - X25519
+    # signatureAlgorithms:
+    #   - ecdsa_secp384r1_sha384
+    #   - ecdsa_secp521r1_sha512
