@@ -195,6 +195,12 @@ spec:
       endpointSelector:
         matchLabels:
           egress.samoth.eu/<< inputs.provider.name >>: allow
+      # TODO : need to investigate why Cilium doesn't track TCP return correctly
+      ingress:
+        - fromEndpoints:
+            - matchLabels:
+                k8s:io.kubernetes.pod.namespace: network
+                gateway.envoyproxy.io/owning-gateway-name: << inputs.provider.name >>
       egress:
         - toEndpoints:
             - matchLabels:
