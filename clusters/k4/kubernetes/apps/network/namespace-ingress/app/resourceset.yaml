@@ -69,8 +69,6 @@ spec:
             envoyService:
               labels:
                 pool: l2-dyn-pool
-              # Must be cluster when L2 Aware LB are enabled
-              # externalTrafficPolicy: Cluster
         shutdown:
           drainTimeout: 30s
         telemetry:
@@ -203,11 +201,11 @@ spec:
         matchLabels:
           egress.samoth.eu/<< inputs.provider.name >>: allow
       # TODO : need to investigate why Cilium doesn't track TCP return correctly
-      ingress:
-        - fromEndpoints:
-            - matchLabels:
-                k8s:io.kubernetes.pod.namespace: network
-                gateway.envoyproxy.io/owning-gateway-name: << inputs.provider.name >>
+      # ingress:
+      #   - fromEndpoints:
+      #       - matchLabels:
+      #           k8s:io.kubernetes.pod.namespace: network
+      #           gateway.envoyproxy.io/owning-gateway-name: << inputs.provider.name >>
       egress:
         - toEndpoints:
             - matchLabels:
