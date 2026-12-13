@@ -33,7 +33,7 @@ spec:
     dnsProxy:
       dnsRejectResponseCode: nameError
     endpointRoutes:
-      enabled: false
+      enabled: false # https://discord.com/channels/673534664354430999/740607531466096640/1581692025911246990
     envoy:
       enabled: false
     gatewayAPI:
