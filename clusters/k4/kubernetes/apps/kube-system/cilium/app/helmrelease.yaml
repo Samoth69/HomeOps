@@ -33,7 +33,7 @@ spec:
     dnsProxy:
       dnsRejectResponseCode: nameError
     endpointRoutes:
-      enabled: true
+      enabled: false
     envoy:
       enabled: false
     gatewayAPI:
@@ -120,10 +120,10 @@ spec:
         trustCRDsExist: true
     resources:
       requests:
-        cpu: 200m
-        memory: 2500Mi
+        cpu: 300m
+        memory: 3G
       limits:
-        memory: 4G
+        memory: 5G
     rollOutCiliumPods: false
     routingMode: native
     securityContext:
