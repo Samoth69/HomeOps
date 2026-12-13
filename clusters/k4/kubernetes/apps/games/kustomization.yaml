@@ -13,7 +13,7 @@ resources:
   # - ./auto-restart/ks.yaml
   # - ./enshrouded-server/ks.yaml
   - ./mc-cobbleverse-01/ks.yaml
-  - ./mc-glmart-02/ks.yaml
+  # - ./mc-glmart-02/ks.yaml
   # - ./mc-prominence-ii-hasturian-era/ks.yaml
   # - ./mc-rlcraft-01/ks.yaml
   - ./openssh-server/ks.yaml
