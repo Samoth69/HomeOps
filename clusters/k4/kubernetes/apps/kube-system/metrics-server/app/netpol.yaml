@@ -12,6 +12,7 @@ spec:
     - toEntities:
         - host
         - kube-apiserver
+        - remote-node
       toPorts:
         - ports:
             # kubelet metrics port
