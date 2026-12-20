@@ -11,7 +11,7 @@ spec:
     - name: disallow-host-namespaces
       kind: ValidatingPolicy
   matchConditions:
-    - name: name
-      expression: "object.metadata.name == '${APP}'"
     - name: namespace
       expression: "object.metadata.namespace == 'system'"
+    - name: instance-label
+      expression: "has(object.metadata.labels) && 'app.kubernetes.io/instance' in object.metadata.labels && object.metadata.labels['app.kubernetes.io/instance'] != '${APP}'"
