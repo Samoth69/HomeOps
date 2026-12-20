@@ -74,5 +74,5 @@ spec:
     persistence:
       config:
         existingClaim: "{{ .Release.Name }}"
-      mc-cobbleverse-01:
-        existingClaim: mc-cobbleverse-01
+      palworld-01:
+        existingClaim: palworld-01
