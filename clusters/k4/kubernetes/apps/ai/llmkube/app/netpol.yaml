@@ -1,0 +1,66 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: llmkube-model-prefetch
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/component: model-prefetch
+  egress:
+    - toFQDNs:
+        - matchName: huggingface.co
+        - matchPattern: "*.huggingface.co"
+        - matchName: hf.co
+        - matchPattern: "*.hf.co"
+        - matchPattern: "*.*.hf.co"
+        - matchPattern: "*.*.*.hf.co"
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: llmkube-models
+spec:
+  endpointSelector:
+    matchExpressions:
+      - key: inference.llmkube.dev/runtime
+        operator: In
+        values:
+          - llamacpp
+          - generic
+          - vllm
+  ingress:
+    # Inference requests use plain L4 policy so Cilium Envoy cannot interfere
+    # with long-running HTTP requests, streaming, or application timeouts.
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: llmkube
+            inference.llmkube.dev/model-router: llmkube-router
+        - matchLabels:
+            io.kubernetes.pod.namespace: llmkube
+            app.kubernetes.io/name: llmkube
+            app.kubernetes.io/instance: llmkube
+            control-plane: controller-manager
+    # Keep L7 filtering for monitoring scrapes only.
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            prometheus: "kps"
+        - matchLabels:
+            app.kubernetes.io/instance: "victoria"
+      toPorts:
+        - ports:
+            - port: "8000"
+              protocol: TCP
+            - port: "8080"
+              protocol: TCP
+          rules:
+            http:
+              - method: GET
+                path: "^/metrics$"
+  egress: []

@@ -1,0 +1,63 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/refs/heads/main/ocirepository-source-v1beta2.json
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: ${APP}
+spec:
+  interval: 1h
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+  ref:
+    tag: 0.11.3
+  url: oci://ghcr.io/defilantech/charts/llmkube
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ${APP}
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: ${APP}
+  interval: 1h
+  values:
+    namespace: ai
+    controllerManager:
+      watchNamespaces:
+        - ai
+      resources:
+        limits:
+          cpu: ~
+          memory: 2Gi
+        requests:
+          cpu: 10m
+          memory: 512Mi
+    
+    podLabels:
+      ingress.samoth.eu/vmagent: allow
+      ingress.samoth.eu/kube-apiserver: allow
+      egress.samoth.eu/kube-apiserver: allow
+
+    grafana:
+      dashboards:
+        enabled: true
+        annotations:
+          grafana_folder: ai
+
+    webhook:
+      enabled: true
+      certManager:
+        enabled: true
+
+    modelCache:
+      enabled: true
+      mode: perService
+      storageClass: miroir-local
+      size: 100Gi
+
+    prometheus:
+      inferencePodMonitor:
+        enabled: true
