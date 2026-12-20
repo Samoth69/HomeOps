@@ -3,8 +3,6 @@ set quiet := true
 set shell := ['zsh', '-cu']
 
 talos_dir := source_directory()
-controller := `talosctl config info -o yaml | yq -e '.endpoints[0]'`
-nodes := `talosctl config info -o yaml | yq -e '.nodes | join (",")'`
 
 [private]
 default:
@@ -44,16 +42,16 @@ reboot-node node:
 [doc('Reset a node')]
 reset-node node mode="reboot":
     gum confirm "Reset node {{ node }}?" && \
-      talosctl -e "{{ node }}" -n "{{ node }}" reset --system-labels-to-wipe STATE --system-labels-to-wipe EPHEMERAL --system-labels-to-wipe u-hostpath-data --graceful=false {{ if mode == "reboot" { "--reboot" } else { "" } }} || exit 0
+      talosctl -e "{{ node }}" -n "{{ node }}" reset --system-labels-to-wipe STATE --system-labels-to-wipe EPHEMERAL --graceful=false {{ if mode == "reboot" { "--reboot" } else { "" } }} || exit 0
 
 [doc('Reset all nodes in the cluster')]
 reset-cluster mode="reboot":
     gum confirm "Reset cluster ?" && \
-      just clusters k4 talos reset-node {{ nodes }} {{ mode }};
+      just clusters k4 talos reset-node "$(talosctl config info -o yaml | yq -e '.nodes | join (",")')" {{ mode }};
 
 [doc('Upgrade Kubernetes version on the cluster')]
 upgrade-k8s version:
-    talosctl -n "{{ controller }}" upgrade-k8s --to {{ version }}
+    talosctl -n "${talosctl config info -o yaml | yq -e '.endpoints[0]'}" upgrade-k8s --to {{ version }}
 
 [doc('Upgrade Talos version on a node')]
 upgrade-node node *args:
@@ -78,4 +76,4 @@ machine-controller node:
 [doc('Get the machine image for a given node')]
 [private]
 machine-image node:
-    talosctl --nodes {{ node }} get machineconfig -o yaml | yq -e 'select(.metadata.id == "v1alpha1") | .spec' | yq -e 'select(.machine) | .machine.install.image'
+    talosctl --nodes {{ node }} get machineconfig -o yaml | yq -e 'select(.metadata.id == "v1alpha1") | .spec' | yq -e 'select(.kind == "UnattendedInstallConfig") | .installer.image'

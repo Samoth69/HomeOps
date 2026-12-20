@@ -56,6 +56,19 @@ resources:
     memory: 512Gi
 ---
 apiVersion: v1alpha1
+kind: KubeEtcdEncryptionConfig
+config:
+  resources:
+    - providers:
+        - secretbox:
+            keys:
+              - name: key2
+                secret: {{ ENV.TALSECRET_SECRETS_SECRETBOXENCRYPTIONSECRET }}
+        - identity: {}
+      resources:
+        - secrets
+---
+apiVersion: v1alpha1
 kind: KubeAuditPolicyConfig
 configuration:
   apiVersion: audit.k8s.io/v1
@@ -103,3 +116,21 @@ allowedRoles:
   - os:admin
 allowedKubernetesNamespaces:
   - system-upgrade
+---
+apiVersion: v1alpha1
+kind: VolumeConfig
+name: EPHEMERAL
+provisioning:
+  diskSelector:
+    match: system_disk
+  minSize: 256GiB
+  maxSize: 256GiB
+---
+apiVersion: v1alpha1
+kind: RawVolumeConfig
+name: miroir
+provisioning:
+  diskSelector:
+    match: system_disk
+  minSize: 256GiB
+  maxSize: 256GiB

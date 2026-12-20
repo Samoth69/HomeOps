@@ -23,9 +23,6 @@ cluster:
   aggregatorCA:
     crt: {{ ENV.TALSECRET_CERTS_K8SAGGREGATOR_CRT }}
     key: {{ ENV.TALSECRET_CERTS_K8SAGGREGATOR_KEY }}
-  clusterName: k4
-  controlPlane:
-    endpoint: https://192.168.0.35:6443
   etcd:
     advertisedSubnets:
       - {{ ENV.TALSECRET_CUSTOM_TATSUMI_IPV4 }}/32
@@ -34,6 +31,8 @@ cluster:
       - {{ ENV.TALSECRET_CUSTOM_ENIGMA_IPV6 }}/128
       - {{ ENV.TALSECRET_CUSTOM_LYNKA_IPV4 }}/32
       - {{ ENV.TALSECRET_CUSTOM_LYNKA_IPV6 }}/128
+      - {{ ENV.TALSECRET_CUSTOM_DONKEY_IPV4 }}/32
+      - {{ ENV.TALSECRET_CUSTOM_DONKEY_IPV6 }}/128
     ca:
       crt: {{ ENV.TALSECRET_CERTS_ETCD_CRT }}
       key: {{ ENV.TALSECRET_CERTS_ETCD_KEY }}
@@ -47,6 +46,9 @@ cluster:
     {% if ENV.IS_CONTROLPLANE %}
     key: {{ ENV.TALSECRET_CERTS_K8S_KEY }}
     {% endif %}
+  clusterName: k4
+  controlPlane:
+    endpoint: https://192.168.0.35:6443
   token: {{ ENV.TALSECRET_SECRETS_BOOTSTRAPTOKEN }}
   serviceAccount:
     key: {{ ENV.TALSECRET_CERTS_K8SSERVICEACCOUNT_KEY }}
@@ -78,6 +80,8 @@ nodeIP:
     - {{ ENV.TALSECRET_CUSTOM_ENIGMA_IPV6 }}/128
     - {{ ENV.TALSECRET_CUSTOM_LYNKA_IPV4 }}/32
     - {{ ENV.TALSECRET_CUSTOM_LYNKA_IPV6 }}/128
+    - {{ ENV.TALSECRET_CUSTOM_DONKEY_IPV4 }}/32
+    - {{ ENV.TALSECRET_CUSTOM_DONKEY_IPV6 }}/128
 ---
 apiVersion: v1alpha1
 kind: CRICustomizationConfig
@@ -104,6 +108,13 @@ kind: KernelModuleConfig
 name: dm_thin_pool
 ---
 apiVersion: v1alpha1
+kind: TimeSyncConfig
+enabled: true
+ntp:
+  servers: ["time.cloudflare.com"]
+  useNTS: true
+---
+apiVersion: v1alpha1
 kind: ResolverConfig
 nameservers:
   - address: "192.168.0.2"
@@ -112,6 +123,10 @@ hostDNS:
   enabled: true
   forwardKubeDNSToHost: true # Requires Cilium socketLB features
   resolveMemberNames: true
+---
+apiVersion: v1alpha1
+kind: KubePrismConfig
+port: 7445
 ---
 apiVersion: v1alpha1
 kind: SecurityProfileConfig
@@ -196,37 +211,6 @@ apiVersion: v1alpha1
 kind: Layer2VIPConfig
 name: 192.168.0.35
 link: bond0
----
-apiVersion: v1alpha1
-kind: VolumeConfig
-name: EPHEMERAL
-provisioning:
-  diskSelector:
-    match: system_disk
-  minSize: 256GiB
-  maxSize: 256GiB
----
-apiVersion: v1alpha1
-kind: RawVolumeConfig
-name: miroir
-provisioning:
-  diskSelector:
-    match: system_disk
-  minSize: 256GiB
-  maxSize: 256GiB
----
-apiVersion: v1alpha1
-kind: KubeEtcdEncryptionConfig
-config:
-  resources:
-    - providers:
-        - secretbox:
-            keys:
-              - name: key2
-                secret: {{ ENV.TALSECRET_SECRETS_SECRETBOXENCRYPTIONSECRET }}
-        - identity: {}
-      resources:
-        - secrets
 ---
 apiVersion: v1alpha1
 kind: KmsgLogConfig

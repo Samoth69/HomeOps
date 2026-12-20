@@ -1,0 +1,66 @@
+---
+machine:
+  type: worker
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+installer:
+  image: factory.talos.dev/metal-installer-secureboot/4c91c2d5718b6c4df0ae61a1f71ffa60026ab2a5c95f7ab796ebcbc465bd57bc:v1.14.8
+provisioning:
+  diskSelector:
+    match: disk.model == "Samsung SSD 840"
+  wipe: true
+---
+apiVersion: v1alpha1
+kind: SysfsConfig
+params:
+  devices.system.cpu.cpufreq.boost: "1"
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  samoth.eu/egpu-nvidia: "true"
+  samoth.eu/igpu-amd: "true"
+---
+apiVersion: v1alpha1
+kind: BondConfig
+name: bond0
+links:
+  - enp4s0
+bondMode: active-backup
+addresses:
+  - address: {{ ENV.TALSECRET_CUSTOM_DONKEY_IPV4 }}/24
+  - address: {{ ENV.TALSECRET_CUSTOM_DONKEY_IPV6 }}/64
+routes:
+  - gateway: "192.168.0.1"
+  - gateway: "fe80::2266:cfff:fe83:760a"
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+hostname: donkey
+auto: off
+---
+apiVersion: v1alpha1
+kind: RawVolumeConfig
+name: miroir
+provisioning:
+  diskSelector:
+    match: disk.model == "Force MP510"
+  grow: true
+  minSize: 256Gi
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: nvidia
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: nvidia_uvm
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: nvidia_drm
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: nvidia_modeset
