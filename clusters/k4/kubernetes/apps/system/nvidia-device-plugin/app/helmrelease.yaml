@@ -28,7 +28,10 @@ spec:
       nodeAffinity:
         requiredDuringSchedulingIgnoredDuringExecution:
           nodeSelectorTerms:
-            - matchLabels:
-                samoth.eu/egpu-nvidia: "true"
+            - matchExpressions:
+                - key: samoth.eu/egpu-nvidia
+                  operator: In
+                  values:
+                    - "true"
     failOnInitError: false
     runtimeClassName: nvidia
