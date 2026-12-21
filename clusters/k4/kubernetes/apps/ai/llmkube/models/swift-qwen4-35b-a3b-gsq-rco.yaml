@@ -48,8 +48,6 @@ spec:
   # replicas: 0
   args:
     - run
-    - --gguf-dir
-    - $(LLMKUBE_MODEL_DIR)
   env:
     - name: TZ
       value: Europe/Paris
@@ -59,5 +57,7 @@ spec:
       value: GSQ-RCO-IQ3_S
     - name: KV
       value: k8v4
-    # - name: MODEL_PATH
-    #   value: "$(LLMKUBE_MODEL_DIR)"
+    - name: VISION
+      value: "off"
+    - name: MODEL_PATH
+      value: "$(LLMKUBE_MODEL_DIR)"
