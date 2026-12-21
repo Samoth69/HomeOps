@@ -48,15 +48,16 @@ spec:
   # replicas: 0
   args:
     - run
+    - --gguf-dir
+    - $(LLMKUBE_MODEL_DIR)
   env:
     - name: TZ
       value: Europe/Paris
     - name: FAMILY
-      # value: qwen4-35b-a3b
-      value: swift
+      value: qwen4-35b-a3b
     - name: MODEL
       value: GSQ-RCO-IQ3_S
     - name: KV
       value: k8v4
-    - name: MODEL_PATH
-      value: "$(LLMKUBE_MODEL_DIR)"
+    # - name: MODEL_PATH
+    #   value: "$(LLMKUBE_MODEL_DIR)"
