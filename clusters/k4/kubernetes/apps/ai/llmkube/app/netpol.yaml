@@ -9,27 +9,29 @@ spec:
     matchLabels:
       app.kubernetes.io/component: model-prefetch
   egress:
-    - toFQDNs: &dns
-        - matchName: huggingface.co
-        - matchPattern: "*.huggingface.co"
-        - matchName: hf.co
-        - matchPattern: "*.hf.co"
-        - matchPattern: "*.*.hf.co"
-        - matchPattern: "*.*.*.hf.co"
-      toPorts:
-        - ports:
-            - port: "443"
-              protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: kube-system
-            k8s-app: kube-dns
-      toPorts:
-        - ports:
-            - port: "53"
-              protocol: ANY
-          rules:
-            dns: *dns
+    - toCIDRSet:
+        - cidrGroupRef: internet
+    # - toFQDNs: &dns
+    #     - matchName: huggingface.co
+    #     - matchPattern: "*.huggingface.co"
+    #     - matchName: hf.co
+    #     - matchPattern: "*.hf.co"
+    #     - matchPattern: "*.*.hf.co"
+    #     - matchPattern: "*.*.*.hf.co"
+    #   toPorts:
+    #     - ports:
+    #         - port: "443"
+    #           protocol: TCP
+    # - toEndpoints:
+    #     - matchLabels:
+    #         io.kubernetes.pod.namespace: kube-system
+    #         k8s-app: kube-dns
+    #   toPorts:
+    #     - ports:
+    #         - port: "53"
+    #           protocol: ANY
+    #       rules:
+    #         dns: *dns
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
