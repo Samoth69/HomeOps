@@ -1,0 +1,33 @@
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: nemochonk-nano-95b-a7b-preview-ud
+spec:
+  source: hf://ukisai/nemochonk-nano-95b-a7b-preview-ud-GGUF
+  files:
+    - NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf
+  format: gguf
+  quantization: IQ3_XXS
+  prefetch: true
+  prefetchNodeSelector:
+    kubernetes.io/hostname: donkey
+  hardware:
+    accelerator: cuda
+    gpu:
+      enabled: true
+      count: 1
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: nemochonk-nano-95b-a7b-preview-ud-llama-cpp
+spec:
+  modelRef: nemochonk-nano-95b-a7b-preview-ud
+  nodeSelector:
+    kubernetes.io/hostname: donkey
+  runtimeClassName: nvidia
+  image: ghcr.io/ggml-org/llama.cpp:server-cuda-b13559
+  # replicas: 0
+  extraArgs:
+    - -cmoe
