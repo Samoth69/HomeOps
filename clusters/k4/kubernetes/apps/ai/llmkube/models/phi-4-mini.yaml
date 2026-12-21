@@ -1,0 +1,24 @@
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: phi-4-mini
+spec:
+  source: hf://microsoft/Phi-4-mini-instruct
+  format: safetensors
+  prefetch: true
+  prefetchNodeSelector:
+    kubernetes.io/hostname: donkey
+  hardware:
+    accelerator: cuda
+    gpu:
+      enabled: true
+      count: 1
+---
+kind: InferenceService
+metadata:
+  name: phi-4-mini
+spec:
+  modelRef: phi-4-mini
+  nodeSelector:
+    kubernetes.io/hostname: donkey
