@@ -52,7 +52,7 @@ spec:
     - name: TZ
       value: Europe/Paris
     - name: FAMILY
-      value: swift-qwen4-35b-a3b
+      value: qwen4-35b-a3b
     - name: MODEL
       value: GSQ-RCO-IQ3_S
     - name: KV
