@@ -52,10 +52,11 @@ spec:
     - name: TZ
       value: Europe/Paris
     - name: FAMILY
-      value: qwen4-35b-a3b
+      # value: qwen4-35b-a3b
+      value: swift
     - name: MODEL
       value: GSQ-RCO-IQ3_S
     - name: KV
       value: k8v4
     - name: MODEL_PATH
-      value: "$(LLMKUBE_MODEL_PATH)"
+      value: "$(LLMKUBE_MODEL_DIR)"
