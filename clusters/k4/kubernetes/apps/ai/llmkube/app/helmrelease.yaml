@@ -56,7 +56,7 @@ spec:
       enabled: true
       mode: shared
       storageClass: miroir-local
-      size: 100Gi
+      size: 300Gi
 
     prometheus:
       inferencePodMonitor:
