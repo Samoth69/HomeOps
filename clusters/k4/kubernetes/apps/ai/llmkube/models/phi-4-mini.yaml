@@ -4,7 +4,9 @@ kind: Model
 metadata:
   name: phi-4-mini
 spec:
-  source: hf://unsloth/Phi-4-mini-instruct-GGUF/Phi-4-mini-instruct-Q5_K_M.gguf
+  source: hf://unsloth/Phi-4-mini-instruct-GGUF
+  files:
+    - Phi-4-mini-instruct-Q5_K_M.gguf
   format: gguf
   quantization: Q5_K_M
   prefetch: true
