@@ -28,4 +28,5 @@ spec:
   nodeSelector:
     kubernetes.io/hostname: donkey
   runtimeClassName: nvidia
+  image: ghcr.io/ggml-org/llama.cpp:server-cuda-b13559
   # replicas: 0
