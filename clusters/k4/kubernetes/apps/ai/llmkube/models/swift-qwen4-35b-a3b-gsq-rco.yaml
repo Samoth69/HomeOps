@@ -58,4 +58,4 @@ spec:
     - name: KV
       value: k8v4
     - name: MODEL_PATH
-      value: "$(LLMKUBE_MODEL_DIR)"
+      value: "$(LLMKUBE_MODEL_PATH)"
