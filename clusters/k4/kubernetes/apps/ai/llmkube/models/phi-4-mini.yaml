@@ -5,6 +5,9 @@ metadata:
   name: phi-4-mini
 spec:
   source: hf://microsoft/Phi-4-mini-instruct
+  files:
+    -  model-00001-of-00002.safetensors
+    -  model-00002-of-00002.safetensors
   format: safetensors
   prefetch: true
   prefetchNodeSelector:
