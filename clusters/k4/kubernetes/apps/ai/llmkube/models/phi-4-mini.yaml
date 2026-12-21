@@ -27,3 +27,4 @@ spec:
   nodeSelector:
     kubernetes.io/hostname: donkey
   runtimeClassName: nvidia
+  replicas: 0

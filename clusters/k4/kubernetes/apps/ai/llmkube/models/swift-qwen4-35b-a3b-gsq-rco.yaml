@@ -1,0 +1,31 @@
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: swift-qwen4-35b-a3b-gsq-rco
+spec:
+  source: hf://ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF
+  files:
+    - Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+    - Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf
+  format: gguf
+  quantization: IQ3_S
+  prefetch: true
+  prefetchNodeSelector:
+    kubernetes.io/hostname: donkey
+  hardware:
+    accelerator: cuda
+    gpu:
+      enabled: true
+      count: 1
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: swift-qwen4-35b-a3b-gsq-rco
+spec:
+  modelRef: swift-qwen4-35b-a3b-gsq-rco
+  nodeSelector:
+    kubernetes.io/hostname: donkey
+  runtimeClassName: nvidia
+  # replicas: 0
