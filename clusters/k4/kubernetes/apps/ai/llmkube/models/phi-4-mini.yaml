@@ -4,11 +4,9 @@ kind: Model
 metadata:
   name: phi-4-mini
 spec:
-  source: hf://microsoft/Phi-4-mini-instruct
-  files:
-    -  model-00001-of-00002.safetensors
-    -  model-00002-of-00002.safetensors
-  format: safetensors
+  source: hf://unsloth/Phi-4-mini-instruct-GGUF/Phi-4-mini-instruct-Q5_K_M.gguf
+  format: gguf
+  quantization: Q5_K_M
   prefetch: true
   prefetchNodeSelector:
     kubernetes.io/hostname: donkey
@@ -26,3 +24,4 @@ spec:
   modelRef: phi-4-mini
   nodeSelector:
     kubernetes.io/hostname: donkey
+  runtimeClassName: nvidia
