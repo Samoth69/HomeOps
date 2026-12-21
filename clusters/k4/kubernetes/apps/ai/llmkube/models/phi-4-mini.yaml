@@ -15,6 +15,7 @@ spec:
       enabled: true
       count: 1
 ---
+apiVersion: inference.llmkube.dev/v1alpha1
 kind: InferenceService
 metadata:
   name: phi-4-mini
