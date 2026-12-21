@@ -54,7 +54,7 @@ spec:
 
     modelCache:
       enabled: true
-      mode: perService
+      mode: shared
       storageClass: miroir-local
       size: 100Gi
 
