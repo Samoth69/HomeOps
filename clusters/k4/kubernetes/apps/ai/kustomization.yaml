@@ -10,5 +10,6 @@ components:
   - ../../components/kopiur/secret
 
 resources:
+  - ./agentgateway/ks.yaml
   - ./ingress/ks.yaml
   - ./llmkube/ks.yaml

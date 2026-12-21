@@ -45,7 +45,7 @@ spec:
       dashboards:
         enabled: true
         annotations:
-          grafana_folder: ai
+          grafana_folder: AI
 
     webhook:
       enabled: true
