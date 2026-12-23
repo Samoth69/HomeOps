@@ -6,6 +6,7 @@ metadata:
 spec:
   source: hf://unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF
   files:
+    - NemoChonk-Nano-95B-A7B-Preview-UD-IQ2_XXS.gguf
     - NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf
   format: gguf
   quantization: IQ3_XXS
@@ -18,28 +19,28 @@ spec:
       enabled: true
       count: 1
 ---
-# apiVersion: inference.llmkube.dev/v1alpha1
-# kind: InferenceService
-# metadata:
-#   name: nemochonk-nano-95b-a7b-preview-ud-llama-cpp
-# spec:
-#   modelRef: nemochonk-nano-95b-a7b-preview-ud
-#   nodeSelector:
-#     kubernetes.io/hostname: donkey
-#   runtimeClassName: nvidia
-#   image: ghcr.io/ggml-org/llama.cpp:server-cuda-b13559
-#   replicas: 1
-#   extraArgs:
-#     - -cmoe
-#     - --ctx-size
-#     - "32768"
-#     - --temp
-#     - '1.0'
-#     - --top-p
-#     - '1.0'
-#     - --top-k
-#     - '0'
-#     - --min-p
-#     - '0.005'
-#     - --chat-template-kwargs
-#     - '{"reasoning_effort":"high"}'
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: nemochonk-nano-95b-a7b-preview-ud-llama-cpp
+spec:
+  modelRef: nemochonk-nano-95b-a7b-preview-ud
+  nodeSelector:
+    kubernetes.io/hostname: donkey
+  runtimeClassName: nvidia
+  image: ghcr.io/ggml-org/llama.cpp:server-cuda-b13559
+  replicas: 1
+  extraArgs:
+    - -cmoe
+    - --ctx-size
+    - "32768"
+    - --temp
+    - '1.0'
+    - --top-p
+    - '1.0'
+    - --top-k
+    - '0'
+    - --min-p
+    - '0.005'
+    - --chat-template-kwargs
+    - '{"reasoning_effort":"high"}'
