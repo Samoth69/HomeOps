@@ -31,3 +31,13 @@ spec:
   replicas: 1
   extraArgs:
     - -cmoe
+    - --temp
+    - '1.0'
+    - --top-p
+    - '1.0'
+    - --top-k
+    - '0'
+    - --min-p
+    - '0.005'
+    - --chat-template-kwargs
+    - '{"reasoning_effort":"high"}'
