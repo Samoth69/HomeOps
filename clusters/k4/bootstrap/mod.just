@@ -92,9 +92,11 @@ resources-late:
     done; \
     yq '(.. | select(tag == "!!str")) |= envsubst' "{{ kubernetes_dir }}/apps/kube-system/cilium/cidr-group/lan.yaml" | kubectl apply -n kube-system -f -
     yq '(.. | select(tag == "!!str")) |= envsubst' "{{ kubernetes_dir }}/apps/kube-system/cilium/cidr-group/internet.yaml" | kubectl apply -n kube-system -f -
-    kubectl apply -n flux-system -f "{{ kubernetes_dir }}/apps/kube-system/cilium/policies/allow-dns.yaml"
-    kubectl apply -n flux-system -f "{{ kubernetes_dir }}/apps/kube-system/cilium/policies/host-firewall.yaml"
+    kubectl apply -n kube-system -f "{{ kubernetes_dir }}/apps/kube-system/cilium/policies/allow-dns.yaml"
+    kubectl apply -n kube-system -f "{{ kubernetes_dir }}/apps/kube-system/cilium/policies/cilium-health.yaml"
+    kubectl apply -n kube-system -f "{{ kubernetes_dir }}/apps/kube-system/cilium/policies/host-firewall.yaml"
     kubectl apply -n flux-system -f "{{ kubernetes_dir }}/apps/flux-system/flux-instance/app/netpol.yaml"
+    kubectl apply -n kube-system -f "{{ kubernetes_dir }}/apps/kube-system/coredns/app/netpol.yaml"
     kubectl apply -n kube-system -f "{{ kubernetes_dir }}/apps/kube-system/spegel/app/netpol.yaml"
     kubectl apply -f "{{ kubernetes_dir }}/apps/kube-system/cilium/policies/ingress/*.yaml" || true
     kubectl apply -f "{{ kubernetes_dir }}/apps/kube-system/cilium/policies/egress/*.yaml" || true
@@ -102,6 +104,7 @@ resources-late:
 [doc('Apply Helmfile Flux')]
 flux:
     just log info "Running stage..." "stage" "$0"
+    sops decrypt "{{ kubernetes_dir }}/apps/flux-system/flux-instance/app/secret.sops.yaml" | kubectl apply -n flux-system --server-side -f -
     if ! helmfile -f "{{ bootstrap_dir }}/helmfile.d/02-flux.yaml" sync --hide-notes; then \
       just log fatal "Failed to sync helmfile" "stage" "$0"; \
     fi;

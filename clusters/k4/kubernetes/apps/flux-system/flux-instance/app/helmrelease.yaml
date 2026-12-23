@@ -23,10 +23,10 @@ spec:
         - notification-controller
       sync:
         kind: Bucket
-        url: ${SECRET_GARAGE_ENDPOINT}
+        url: garage.truenas.samoth.eu
         ref: k4-fluxcd
         path: clusters/k4/kubernetes/flux/cluster
-        pullSecret: ${APP}-garage-k4-fluxcd
+        pullSecret: flux-instance-garage-k4-fluxcd
         interval: 1h
       commonMetadata:
         labels:

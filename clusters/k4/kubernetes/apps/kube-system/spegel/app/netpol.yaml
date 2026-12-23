@@ -8,6 +8,9 @@ spec:
     matchLabels: &labels
       app.kubernetes.io/instance: spegel
   ingress:
+    - fromEntities:
+        - host
+        - remote-node 
     - fromEndpoints:
         - matchLabels: *labels
   egress:

@@ -16,7 +16,7 @@ spec:
       namespace: system
     - name: rook-ceph-cluster
       namespace: storage
-    - name: postgres-cnpg
+    - name: cnpg
       namespace: database
   interval: 1h
   path: ./clusters/k4/kubernetes/apps/selfhosted/paperless/app

@@ -7,7 +7,7 @@ spec:
   components:
     - ../../../../components/database
   dependsOn:
-    - name: postgres-cnpg
+    - name: cnpg
       namespace: database
   interval: 30m
   path: ./clusters/k4/kubernetes/apps/monitoring/gatus/app
