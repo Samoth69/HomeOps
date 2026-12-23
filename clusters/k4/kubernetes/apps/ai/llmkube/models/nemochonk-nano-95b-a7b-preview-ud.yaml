@@ -4,7 +4,7 @@ kind: Model
 metadata:
   name: nemochonk-nano-95b-a7b-preview-ud
 spec:
-  source: hf://ukisai/nemochonk-nano-95b-a7b-preview-ud-GGUF
+  source: hf://unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF
   files:
     - NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf
   format: gguf
@@ -28,6 +28,6 @@ spec:
     kubernetes.io/hostname: donkey
   runtimeClassName: nvidia
   image: ghcr.io/ggml-org/llama.cpp:server-cuda-b13559
-  replicas: 0
+  replicas: 1
   extraArgs:
     - -cmoe
