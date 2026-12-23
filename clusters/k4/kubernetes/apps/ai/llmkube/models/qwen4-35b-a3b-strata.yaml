@@ -40,9 +40,9 @@ spec:
     - name: TZ
       value: Europe/Paris
     - name: FAMILY
-      value: nemochonk
+      value: qwen4
     - name: MODEL
-      value: compact
+      value: 35B-A3B-Compact-v3
     - name: KV
       value: k8v4
     - name: VISION
