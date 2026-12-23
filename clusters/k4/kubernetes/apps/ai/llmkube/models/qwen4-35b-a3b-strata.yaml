@@ -6,7 +6,7 @@ metadata:
 spec:
   source: hf://strata-engine/qwen4-35b-a3b-strata
   files:
-    - Qwen4-35B-A3B-Compact-v3.strata
+    - Qwen4-35B-A3B-Compact.strata
     - tokenizer/chat_template.jinja
     - tokenizer/generation_config.json
     - tokenizer/tiktoken.model
