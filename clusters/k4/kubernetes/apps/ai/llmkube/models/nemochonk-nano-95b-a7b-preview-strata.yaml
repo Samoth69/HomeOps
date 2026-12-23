@@ -54,3 +54,5 @@ spec:
       value: "$(LLMKUBE_MODEL_PATH)"
     - name: ALLOW_DOWNLOAD
       value: "0"
+    - name: CONTEXT
+      value: "16k"
