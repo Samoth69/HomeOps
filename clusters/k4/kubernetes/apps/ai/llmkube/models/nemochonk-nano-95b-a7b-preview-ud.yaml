@@ -18,28 +18,57 @@ spec:
       enabled: true
       count: 1
 ---
+# apiVersion: inference.llmkube.dev/v1alpha1
+# kind: InferenceService
+# metadata:
+#   name: nemochonk-nano-95b-a7b-preview-ud-llama-cpp
+# spec:
+#   modelRef: nemochonk-nano-95b-a7b-preview-ud
+#   nodeSelector:
+#     kubernetes.io/hostname: donkey
+#   runtimeClassName: nvidia
+#   image: ghcr.io/ggml-org/llama.cpp:server-cuda-b13559
+#   replicas: 1
+#   extraArgs:
+#     - -cmoe
+#     - --ctx-size
+#     - "32768"
+#     - --temp
+#     - '1.0'
+#     - --top-p
+#     - '1.0'
+#     - --top-k
+#     - '0'
+#     - --min-p
+#     - '0.005'
+#     - --chat-template-kwargs
+#     - '{"reasoning_effort":"high"}'
+---
 apiVersion: inference.llmkube.dev/v1alpha1
 kind: InferenceService
 metadata:
-  name: nemochonk-nano-95b-a7b-preview-ud-llama-cpp
+  name: nemochonk-nano-95b-a7b-preview-ud-strata
 spec:
   modelRef: nemochonk-nano-95b-a7b-preview-ud
   nodeSelector:
     kubernetes.io/hostname: donkey
   runtimeClassName: nvidia
-  image: ghcr.io/ggml-org/llama.cpp:server-cuda-b13559
+  stageModel: true
+  image: ghcr.io/niko1221/strata:0.2.40-cuda13
+  runtime: generic
   replicas: 1
-  extraArgs:
-    - -cmoe
-    - --ctx-size
-    - "32768"
-    - --temp
-    - '1.0'
-    - --top-p
-    - '1.0'
-    - --top-k
-    - '0'
-    - --min-p
-    - '0.005'
-    - --chat-template-kwargs
-    - '{"reasoning_effort":"high"}'
+  args:
+    - run
+  env:
+    - name: TZ
+      value: Europe/Paris
+    - name: FAMILY
+      value: nemochonk
+    - name: MODEL
+      value: IQ3_XXS
+    - name: KV
+      value: k8v4
+    - name: VISION
+      value: "off"
+    - name: MODEL_PATH
+      value: "$(LLMKUBE_MODEL_DIR)"
