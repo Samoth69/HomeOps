@@ -40,7 +40,7 @@ spec:
     - name: TZ
       value: Europe/Paris
     - name: FAMILY
-      value: qwen4
+      value: qwen4-35b-a3b
     - name: MODEL
       value: compact
     - name: KV
