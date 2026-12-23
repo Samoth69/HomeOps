@@ -32,7 +32,7 @@ spec:
   extraArgs:
     - -cmoe
     - --ctx-size
-    - "131072"
+    - "32768"
     - --temp
     - '1.0'
     - --top-p
