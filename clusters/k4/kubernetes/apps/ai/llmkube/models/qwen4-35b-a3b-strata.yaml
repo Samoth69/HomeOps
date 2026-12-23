@@ -42,7 +42,7 @@ spec:
     - name: FAMILY
       value: qwen4
     - name: MODEL
-      value: 35B-A3B-Compact-v3
+      value: compact
     - name: KV
       value: k8v4
     - name: VISION
