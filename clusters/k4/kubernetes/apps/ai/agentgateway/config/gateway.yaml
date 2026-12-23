@@ -24,4 +24,4 @@ spec:
     name: http
     allowedRoutes:
       namespaces:
-        from: Self
+        from: Same
