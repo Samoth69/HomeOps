@@ -43,4 +43,4 @@ spec:
     - name: VISION
       value: "off"
     - name: MODEL_PATH
-      value: "$(LLMKUBE_MODEL_FILE)"
+      value: "$(LLMKUBE_MODEL_PATH)"
