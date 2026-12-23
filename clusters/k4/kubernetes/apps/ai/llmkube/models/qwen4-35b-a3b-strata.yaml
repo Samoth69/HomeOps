@@ -33,7 +33,7 @@ spec:
   stageModel: true
   image: ghcr.io/niko1221/strata:0.2.40-cuda13
   runtime: generic
-  replicas: 0
+  # replicas: 0
   args:
     - run
   env:
