@@ -3,5 +3,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
+  - ./nemochonk-nano-95b-a7b-preview-ud.yaml
   - ./phi-4-mini.yaml
   - ./swift-qwen4-35b-a3b-gsq-rco.yaml

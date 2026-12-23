@@ -15,7 +15,7 @@ spec:
       enabled: true
       bbr: true
     bpf:
-      datapathMode: netkit
+      datapathMode: veth
       masquerade: true
       distributedLRU:
         enabled: true
@@ -88,9 +88,9 @@ spec:
       leaseRetryPeriod: 500ms
     loadBalancer:
       algorithm: maglev
-      mode: snat
-    # localRedirectPolicies:
-    #   enabled: true
+      mode: dsr
+    localRedirectPolicies:
+      enabled: true
     operator:
       dashboards:
         enabled: true

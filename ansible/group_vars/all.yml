@@ -33,7 +33,7 @@ ipv4_domains: []
 ipv4_routes: []
 
 ipv6_addresses: []
-ipv6_gateway: fe80::2266:cfff:fe83:760a
+ipv6_gateway: fd00::1
 ipv6_dns:
   - 2a01:e0a:a5f:c0b0::2
   - 2a01:e0a:a5f:c0b0::3
