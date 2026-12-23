@@ -7,6 +7,14 @@ spec:
   source: hf://strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata
   files:
     - NemoChonk-Nano-95B-A7B-Compact.strata
+    - tokenizer/chat_template.jinja
+    - tokenizer/config.json
+    - tokenizer/generation_config.json
+    - tokenizer/params.json
+    - tokenizer/preprocessor_config.json
+    - tokenizer/tekken.json
+    - tokenizer/tokenizer.json
+    - tokenizer/tokenizer_config.json
   prefetch: true
   prefetchNodeSelector:
     kubernetes.io/hostname: donkey
@@ -44,3 +52,5 @@ spec:
       value: "off"
     - name: MODEL_PATH
       value: "$(LLMKUBE_MODEL_PATH)"
+    - name: ALLOW_DOWNLOAD
+      value: "0"
