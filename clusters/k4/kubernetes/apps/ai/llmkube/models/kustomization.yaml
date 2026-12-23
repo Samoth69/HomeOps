@@ -6,4 +6,5 @@ resources:
   - ./nemochonk-nano-95b-a7b-preview-strata.yaml
   - ./nemochonk-nano-95b-a7b-preview-ud.yaml
   # - ./phi-4-mini.yaml
+  - ./qwen4-35b-a3b-strata.yaml
   # - ./swift-qwen4-35b-a3b-gsq-rco.yaml

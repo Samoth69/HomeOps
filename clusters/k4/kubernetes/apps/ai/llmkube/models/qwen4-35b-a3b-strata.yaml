@@ -1,0 +1,55 @@
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: qwen4-35b-a3b-strata
+spec:
+  source: hf://strata-engine/qwen4-35b-a3b-strata
+  files:
+    - Qwen4-35B-A3B-Compact-v3.strata
+    - tokenizer/chat_template.jinja
+    - tokenizer/generation_config.json
+    - tokenizer/tiktoken.model
+    - tokenizer/tokenizer.json
+    - tokenizer/tokenizer_config.json
+  prefetch: true
+  prefetchNodeSelector:
+    kubernetes.io/hostname: donkey
+  hardware:
+    accelerator: cuda
+    gpu:
+      enabled: true
+      count: 1
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: qwen4-35b-a3b-strata
+spec:
+  modelRef: qwen4-35b-a3b-strata
+  nodeSelector:
+    kubernetes.io/hostname: donkey
+  runtimeClassName: nvidia
+  stageModel: true
+  image: ghcr.io/niko1221/strata:0.2.40-cuda13
+  runtime: generic
+  replicas: 0
+  args:
+    - run
+  env:
+    - name: TZ
+      value: Europe/Paris
+    - name: FAMILY
+      value: nemochonk
+    - name: MODEL
+      value: compact
+    - name: KV
+      value: k8v4
+    - name: VISION
+      value: "off"
+    - name: MODEL_PATH
+      value: "$(LLMKUBE_MODEL_PATH)"
+    - name: ALLOW_DOWNLOAD
+      value: "0"
+    - name: CONTEXT
+      value: "16k"
