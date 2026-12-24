@@ -6,11 +6,11 @@ metadata:
 spec:
   source: hf://unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF
   files:
+    - NemoChonk-Nano-95B-A7B-Preview-UD-Q2_K_XL.gguf
     - NemoChonk-Nano-95B-A7B-Preview-UD-IQ2_XXS.gguf
     - NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf
-    - NemoChonk-Nano-95B-A7B-Preview-UD-Q2_K_XL.gguf
   format: gguf
-  quantization: IQ3_XXS
+  quantization: Q2_K_XL
   prefetch: true
   prefetchNodeSelector:
     kubernetes.io/hostname: donkey
