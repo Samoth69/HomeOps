@@ -40,7 +40,6 @@ spec:
     - -fa
     - 'on'
     - -bs
-    - '1024'
     - -ub
     - '1024'
     - --ctx-size
