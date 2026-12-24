@@ -34,7 +34,7 @@ spec:
     kubernetes.io/hostname: donkey
   runtimeClassName: nvidia
   stageModel: true
-  image: ghcr.io/niko1221/strata:0.2.41-cuda13
+  image: ghcr.io/niko1221/strata:0.2.42-cuda13
   runtime: generic
   replicas: 0
   args:
