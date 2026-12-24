@@ -38,7 +38,7 @@ spec:
           app:
             image:
               repository: ghcr.io/crazy-max/samba
-              tag: 4.23.8
+              tag: 4.23.15
             ports:
               - containerPort: &smb-direct-port 445
                 protocol: TCP
