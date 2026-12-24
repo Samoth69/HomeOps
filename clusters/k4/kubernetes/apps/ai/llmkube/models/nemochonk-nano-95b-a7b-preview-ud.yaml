@@ -33,8 +33,6 @@ spec:
   replicas: 1
   extraArgs:
     - -cmoe
-    - -ngl
-    - '999'
     - --threads
     - '8'
     - -fa
