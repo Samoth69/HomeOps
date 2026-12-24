@@ -32,8 +32,9 @@ spec:
   replicas: 1
   extraArgs:
     - -cmoe
+    - -ngl
     - --threads
-    - '4'
+    - '8'
     - --ctx-size
     - "65536"
     - --temp
