@@ -61,9 +61,6 @@ pages:
               - UC6biysICWOJ-C3P4Tyeggzg # LowLevel
               - UCseGV3amBLISlIOMQodPfVQ # Sylvqin
 
-          - type: reddit
-            subreddit: selfhosted
-
       - size: small
         widgets:
           - type: weather
@@ -93,3 +90,8 @@ pages:
                 allow-insecure: true
               - title: Home Assistant
                 url: http://192.168.0.31:8123
+              - title: PiKVM
+                url: https://192.168.0.53/login
+                allow-insecure: true
+              - title: Zot
+                url: https://zot.truenas.samoth.eu/home
