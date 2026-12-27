@@ -16,8 +16,6 @@ server_names = [
     'bortzmeyer-ipv6',
     'circl-doh',
     'circl-doh-ipv6',
-    'cloudflare',
-    'cloudflare-ipv6',
     'cs-barcelona',
     'cs-barcelona6',
     'cs-belgium',
